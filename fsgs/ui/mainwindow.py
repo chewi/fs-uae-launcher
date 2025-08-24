@@ -15,7 +15,7 @@ class FSGSMainWindow(QMainWindow):
         self.resize(960, 540)
         self.game_center_widget.resize(960, 540)
         # self.game_center_widget.setFocus()
-        # self.game_center_widget.setFocusPolicy(Qt.TabFocus)
+        # self.game_center_widget.setFocusPolicy(Qt.FocusPolicy.TabFocus)
 
         self.game_center_view.requestActivate()
         self.setFocus()

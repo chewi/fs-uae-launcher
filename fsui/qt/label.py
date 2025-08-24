@@ -9,13 +9,13 @@ class Label(fsui.qt.QLabel, WidgetMixin):
         fsui.qt.QLabel.__init__(self, label, parent.get_container())
         self.init_widget(parent)
 
-        self.setTextFormat(fsui.qt.Qt.RichText)
-        # self.setTextInteractionFlags(fsui.qt.Qt.TextBrowserInteraction)
+        self.setTextFormat(fsui.qt.Qt.TextFormat.RichText)
+        # self.setTextInteractionFlags(fsui.qt.Qt.TextInteractionFlag.TextBrowserInteraction)
         self.setTextInteractionFlags(
-            Qt.TextSelectableByMouse | Qt.LinksAccessibleByMouse
+            Qt.TextInteractionFlag.TextSelectableByMouse | Qt.TextInteractionFlag.LinksAccessibleByMouse
         )
         self.setOpenExternalLinks(True)
-        # self.setFocusPolicy(Qt.NoFocus)
+        # self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
 
         # FIXME: focusPolicy()
         # FIXME: make Label more plain, and rather make a InteractiveLabel
@@ -44,7 +44,7 @@ class URLLabel(Label):
         self._label = label
         self._url = url
         Label.__init__(self, parent, self._fix_label())
-        # self.setFocusPolicy(Qt.StrongFocus)
+        # self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
 
     def set_text(self, label):
         self._label = label
@@ -74,10 +74,10 @@ class MultiLineLabel(WidgetMixin):
         if min_width:
             self.set_min_width(min_width)
 
-        self._widget.setTextFormat(fsui.qt.Qt.RichText)
-        self._widget.setTextInteractionFlags(fsui.qt.Qt.TextBrowserInteraction)
+        self._widget.setTextFormat(fsui.qt.Qt.TextFormat.RichText)
+        self._widget.setTextInteractionFlags(fsui.qt.Qt.TextInteractionFlag.TextBrowserInteraction)
         self._widget.setOpenExternalLinks(True)
-        self._widget.setAlignment(fsui.qt.Qt.AlignLeft | fsui.qt.Qt.AlignTop)
+        self._widget.setAlignment(fsui.qt.Qt.AlignmentFlag.AlignLeft | fsui.qt.Qt.AlignmentFlag.AlignTop)
 
     def set_text(self, label):
         self._widget.setText(label)
